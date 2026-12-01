@@ -137,34 +137,50 @@ async function checkPage(browser, port, scenario) {
     }
     await evaluate("document.fonts.ready.then(() => true)");
     const page = await evaluate(`(() => {
-      const heading = document.querySelector("main > h1");
+      const heading = document.querySelector("main h1");
       const bounds = heading?.getBoundingClientRect();
       return {
         title: document.title,
         language: document.documentElement.lang,
         heading: heading?.textContent,
         headings: document.querySelectorAll("h1").length,
-        introduction: document.querySelector("main > p")?.textContent,
+        introduction: document.querySelector(".game-intro")?.textContent,
+        levels: document.querySelectorAll(".level-button").length,
         viewport: document.querySelector('meta[name="viewport"]')?.content,
         assets: [...document.querySelectorAll('script[type="module"][src], link[rel="stylesheet"]')]
           .map(element => element.src || element.href),
         styled: heading ? parseFloat(getComputedStyle(heading).fontSize) >= 32 &&
-          getComputedStyle(document.body).display === "grid" &&
-          getComputedStyle(document.documentElement).backgroundColor === "rgb(248, 250, 252)" : false,
+          getComputedStyle(document.querySelector("#game-canvas")).display === "block" &&
+          getComputedStyle(document.documentElement).backgroundColor === "rgb(14, 20, 40)" : false,
         fits: bounds ? bounds.left >= 0 && bounds.right <= innerWidth &&
           bounds.top >= 0 && bounds.bottom <= innerHeight &&
           document.documentElement.scrollWidth <= innerWidth : false
       };
     })()`);
-    assert.equal(page.title, "Hello, world!");
+    assert.equal(page.title, "Tiny Trials - precision platformer");
     assert.equal(page.language, "en");
-    assert.equal(page.heading, "Hello, world!");
+    assert.equal(page.heading, "One more pixel.");
     assert.equal(page.headings, 1);
-    assert.equal(page.introduction, "Your next static web app starts here.");
+    assert.equal(page.introduction, "Five little levels. A few sharp edges. You've got this.");
+    assert.equal(page.levels, 5);
     assert.equal(page.viewport, "width=device-width, initial-scale=1.0");
     assert.ok(page.styled, "The built stylesheet must affect the heading.");
     assert.ok(page.fits, "The heading must fit the viewport without horizontal overflow.");
     assert.ok(page.assets.length >= 2, "Discover both built JavaScript and stylesheet assets.");
+    const levelControlsWork = await evaluate(`(() => {
+      document.querySelector('[data-level="4"]').click();
+      const selectedFifthLevel =
+        document.querySelector("#level-label").textContent === "05 / 05" &&
+        document.querySelector('[data-level="4"]').getAttribute("aria-current") === "step";
+      const twoJumpsAvailable = document.querySelector("#jumps-label").textContent === "02";
+      document.querySelector("#restart").click();
+      const restartWorks = document.querySelector("#game-status").textContent ===
+        "Fresh start. Find your rhythm.";
+      document.querySelector('[data-level="0"]').click();
+      return selectedFifthLevel && twoJumpsAvailable && restartWorks &&
+        document.querySelector("#level-label").textContent === "01 / 05";
+    })()`);
+    assert.ok(levelControlsWork, "Level selection and restart controls must work.");
     for (const asset of page.assets) {
       assert.ok(asset.startsWith(`${url}assets/`), `Asset escapes hosting prefix: ${asset}`);
       assert.equal(responses.get(asset)?.status, 200, `Asset was not loaded: ${asset}`);
