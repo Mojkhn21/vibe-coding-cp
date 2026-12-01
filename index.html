@@ -3,12 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A starting point for your next static web app." />
-    <title>Hello, world!</title>
+    <meta
+      name="description"
+      content="A five-level precision platformer about clean jumps and one more try."
+    />
+    <meta name="theme-color" content="#0e1428" />
+    <title>Tiny Trials - precision platformer</title>
     <link rel="icon" href="data:," />
   </head>
   <body>
-    <main id="app"></main>
+    <main id="app" class="game-shell">
+      <header class="masthead">
+        <div class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true">+</span>
+          tiny trials
+        </div>
+        <span class="edition">A small game about big jumps - No. 01</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Take your time. Stick the landing.</p>
+        <h1 id="page-title">One more pixel.</h1>
+        <p class="game-intro">Five little levels. A few sharp edges. You've got this.</p>
+      </section>
+
+      <section class="game-frame" aria-label="Platform game">
+        <div class="game-topline">
+          <div class="level-readout">
+            <span class="level-number" id="level-label">01 / 05</span>
+            <span class="level-name" id="level-name">First steps</span>
+          </div>
+          <div class="attempts">
+            <span class="stat-label">Attempts</span>
+            <span class="stat-value" id="attempts-label">01</span>
+          </div>
+          <div class="attempts">
+            <span class="stat-label">Jumps</span>
+            <span class="stat-value" id="jumps-label">02</span>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas
+            id="game-canvas"
+            width="960"
+            height="540"
+            role="img"
+            aria-label="Platform game, level 1, First steps"
+          >
+            Use the arrow keys or A and D to move, and Space or W to jump.
+          </canvas>
+        </div>
+        <div class="game-toolbar">
+          <nav class="level-picker" aria-label="Choose level">
+            <button class="level-button" type="button" data-level="0" aria-current="step">
+              01 - Broken path
+            </button>
+            <button class="level-button" type="button" data-level="1" aria-current="false">
+              02 - High ground
+            </button>
+            <button class="level-button" type="button" data-level="2" aria-current="false">
+              03 - Valley crossing
+            </button>
+            <button class="level-button" type="button" data-level="3" aria-current="false">
+              04 - The long way round
+            </button>
+            <button class="level-button" type="button" data-level="4" aria-current="false">
+              05 - Final ascent
+            </button>
+          </nav>
+          <button class="restart-button" id="restart" type="button">Restart</button>
+        </div>
+        <div class="game-footer">
+          <p id="game-status" aria-live="polite">Reach the flag. One clean jump at a time.</p>
+          <div class="keyboard-hint" aria-label="Keyboard controls">
+            <span class="keycap">A</span><span class="keycap">D</span> <span>move</span
+            ><span class="keycap">SPACE</span><span>double jump</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="touch-group">
+          <button class="touch-button" type="button" data-control="left" aria-label="Move left">
+            &lt;
+          </button>
+          <button class="touch-button" type="button" data-control="right" aria-label="Move right">
+            &gt;
+          </button>
+        </div>
+        <button
+          class="touch-button"
+          type="button"
+          data-control="jump"
+          aria-label="Jump, twice in the air"
+        >
+          Jump x2
+        </button>
+      </div>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

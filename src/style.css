@@ -1,33 +1,390 @@
 :root {
-  font-family: system-ui, sans-serif;
-  color: #172554;
-  background: #f8fafc;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  color: #f6f2e9;
+  background: #0e1428;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
   min-width: 240px;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
+  background: radial-gradient(ellipse at 50% 0%, rgb(64 75 119 / 22%), transparent 58%), #0e1428;
 }
 
-main {
-  max-width: 42rem;
-  padding: 2rem;
-  text-align: center;
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(100% - 40px, 1024px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) 0 36px;
+}
+
+.masthead,
+.game-topline,
+.game-toolbar,
+.level-picker,
+.touch-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.masthead {
+  margin-bottom: clamp(40px, 7vw, 72px);
+}
+
+.wordmark,
+.eyebrow,
+.stat-label,
+.level-button,
+.restart-button,
+.keycap,
+.touch-button {
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #d3ddff;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.wordmark-mark {
+  color: #b9f4d0;
+  font-size: 1.2rem;
+}
+
+.edition {
+  color: #8994b4;
+  font:
+    0.68rem ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.intro {
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  margin: 0 0 13px;
+  color: #b9f4d0;
+  font-size: 0.67rem;
 }
 
 h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 6vw, 4rem);
-  line-height: 1.15;
+  margin: 0;
+  color: #fffaf0;
+  font-size: clamp(2.4rem, 7vw, 4.65rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
 }
 
-p {
+.game-intro {
+  margin: 14px 0 0;
+  color: #aab3ce;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.game-frame {
+  overflow: hidden;
+  border: 1px solid #3b4666;
+  border-radius: 12px;
+  background: #151d39;
+  box-shadow: 0 28px 80px rgb(0 0 0 / 25%);
+}
+
+.game-topline {
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 58px;
+  padding: 0 20px;
+  border-bottom: 1px solid #313d5d;
+}
+
+.level-readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-number {
+  color: #b9f4d0;
+  font:
+    500 0.76rem ui-monospace,
+    monospace;
+}
+
+.level-name {
+  color: #e6e9f4;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.attempts {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.stat-label {
+  color: #8f9ab9;
+  font-size: 0.62rem;
+}
+
+.stat-value {
+  min-width: 2ch;
+  color: #fff1bd;
+  font:
+    500 0.82rem ui-monospace,
+    monospace;
+}
+
+.canvas-wrap {
+  position: relative;
+  background: #111a35;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.game-toolbar {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 20px;
+  border-top: 1px solid #313d5d;
+  border-bottom: 1px solid #313d5d;
+}
+
+.level-picker {
+  flex: 1 1 420px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.level-button,
+.restart-button {
+  min-height: 38px;
+  border: 1px solid #3b4666;
+  border-radius: 6px;
+  background: transparent;
+  color: #aab3ce;
+  cursor: pointer;
+  font-size: 0.64rem;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.level-button {
+  padding: 0 12px;
+}
+
+.level-button[aria-current="step"] {
+  border-color: #b9f4d0;
+  background: rgb(185 244 208 / 9%);
+  color: #d6ffe5;
+}
+
+.restart-button {
+  padding: 0 14px;
+  color: #e6e9f4;
+}
+
+.level-button:hover,
+.restart-button:hover {
+  border-color: #b9f4d0;
+}
+
+button:focus-visible {
+  outline: 3px solid #f4ce79;
+  outline-offset: 3px;
+}
+
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 20px;
+}
+
+#game-status {
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.6;
+  color: #b9c3dd;
+  font-size: 0.79rem;
+}
+
+.keyboard-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8994b4;
+  font-size: 0.69rem;
+}
+
+.keycap {
+  display: inline-grid;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  place-items: center;
+  border: 1px solid #414c6b;
+  border-radius: 4px;
+  color: #c5cce0;
+  font-size: 0.61rem;
+}
+
+.touch-controls {
+  display: none;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.touch-group {
+  display: flex;
+  gap: 10px;
+}
+
+.touch-button {
+  min-width: 56px;
+  min-height: 48px;
+  border: 1px solid #3b4666;
+  border-radius: 8px;
+  background: #19213e;
+  color: #e6e9f4;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.touch-button[data-control="jump"] {
+  min-width: 112px;
+  border-color: #728b87;
+  background: #253e47;
+  color: #d6ffe5;
+}
+
+.touch-button:active {
+  background: #2b365b;
+}
+
+@media (max-width: 600px) {
+  .game-shell {
+    width: min(100% - 28px, 1024px);
+    padding-top: 24px;
+  }
+
+  .masthead {
+    margin-bottom: 48px;
+  }
+
+  .edition,
+  .keyboard-hint {
+    display: none;
+  }
+
+  .game-topline {
+    min-height: 52px;
+    padding: 0 13px;
+  }
+
+  .game-toolbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .level-picker {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .level-button {
+    padding: 0 9px;
+    font-size: 0.58rem;
+  }
+
+  .restart-button {
+    padding: 0 10px;
+    font-size: 0.58rem;
+  }
+
+  .game-footer {
+    min-height: 58px;
+    padding: 13px 12px;
+  }
+
+  #game-status {
+    font-size: 0.73rem;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+}
+
+@media (max-width: 360px) {
+  .game-shell {
+    width: calc(100% - 24px);
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 7vw, 2.4rem);
+  }
+
+  .game-topline {
+    padding: 0 10px;
+  }
+
+  .level-readout {
+    gap: 7px;
+  }
+
+  .level-number {
+    font-size: 0.66rem;
+  }
+
+  .level-name {
+    font-size: 0.76rem;
+  }
+
+  .attempts {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
